@@ -1,11 +1,15 @@
 ---
 const rawEndpoint = import.meta.env.PUBLIC_FORM_ENDPOINT?.trim() ?? '';
-const isFormConfigured = Boolean(
+const hasCustomEndpoint = Boolean(
   rawEndpoint &&
     rawEndpoint.startsWith('https://') &&
     !rawEndpoint.includes('tu-endpoint-aqui')
 );
 const contactEmail = 'yurgenmg@hotmail.com';
+const formAjaxEndpoint = `https://formsubmit.co/ajax/${contactEmail}`;
+const formActionEndpoint = `https://formsubmit.co/${contactEmail}`;
+const activeAjaxEndpoint = hasCustomEndpoint ? rawEndpoint : formAjaxEndpoint;
+const activeActionEndpoint = hasCustomEndpoint ? rawEndpoint : formActionEndpoint;
 const linkedinUrl = 'https://www.linkedin.com/in/yurgenmg/';
 const githubUrl = 'https://github.com/YurgenMg';
 
@@ -63,9 +67,7 @@ const topicChips = [
               <a
                 href={`mailto:${contactEmail}`}
                 class="rounded-sm font-mono text-sm font-medium text-ink-primary underline-offset-4 hover:text-accent-text hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface transition-colors"
-              >
-                {contactEmail}
-              </a>
+              >{contactEmail}</a>
 
               <div class="flex items-center">
                 <button
@@ -177,9 +179,9 @@ const topicChips = [
       <div class="lg:col-span-7">
         <form
           id="contact-form"
-          action={isFormConfigured ? rawEndpoint : `mailto:${contactEmail}`}
+          action={activeActionEndpoint}
           method="POST"
-          data-endpoint={isFormConfigured ? rawEndpoint : undefined}
+          data-endpoint={activeAjaxEndpoint}
           data-contact-email={contactEmail}
           aria-labelledby="contact-form-heading"
           class="rounded-xl border border-border bg-surface p-6 sm:p-8"
@@ -188,12 +190,21 @@ const topicChips = [
             Envíame un mensaje
           </h3>
 
+          <input
+            type="hidden"
+            name="_subject"
+            id="formsubmit-subject"
+            value="Nuevo mensaje desde el portafolio — Yurgen Moreno"
+          />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_captcha" value="false" />
+
           <!-- Honeypot antispam oculto de lectores de pantalla y teclado -->
           <div class="sr-only pointer-events-none" aria-hidden="true">
             <label for="website-check">No llenar</label>
             <input
               id="website-check"
-              name="botcheck"
+              name="_honey"
               type="text"
               tabindex="-1"
               autocomplete="off"
@@ -249,9 +260,6 @@ const topicChips = [
               >
                 Correo electrónico <span class="text-danger" aria-hidden="true">*</span>
               </label>
-              <span id="correo-hint" class="mt-1 block text-xs text-ink-secondary">
-                Formato: nombre@empresa.com
-              </span>
               <input
                 id="correo"
                 name="email"
@@ -266,8 +274,9 @@ const topicChips = [
                 aria-describedby="correo-hint"
                 data-error="correo-error"
                 aria-invalid="false"
-                class="contact-control mt-1.5 min-h-12 w-full rounded-lg border border-border-strong bg-surface-subtle px-3.5 py-2.5 text-base sm:text-sm text-ink-primary placeholder:text-ink-secondary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:border-accent transition-colors"
+                class="contact-control mt-2 min-h-12 w-full rounded-lg border border-border-strong bg-surface-subtle px-3.5 py-2.5 text-base sm:text-sm text-ink-primary placeholder:text-ink-secondary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:border-accent transition-colors"
               />
+              <span id="correo-hint" class="mt-1.5 block text-xs text-ink-secondary">Formato: nombre@empresa.com</span>
               <p id="correo-error" class="field-error mt-1.5 items-start gap-1.5 text-xs font-medium text-danger">
                 <svg
                   class="mt-0.5 h-3.5 w-3.5 shrink-0"
@@ -437,15 +446,6 @@ const topicChips = [
               </svg>
             </button>
           </div>
-
-          {
-            !isFormConfigured && (
-              <p class="mt-4 text-xs leading-relaxed text-ink-secondary">
-                Al enviar se abrirá tu cliente de correo con el mensaje pre-cargado hacia{' '}
-                <span class="font-mono text-ink-primary">{contactEmail}</span>.
-              </p>
-            )
-          }
         </form>
       </div>
     </div>
@@ -597,7 +597,7 @@ const topicChips = [
     ): el is HTMLInputElement | HTMLTextAreaElement => {
       return (
         el instanceof HTMLElement &&
-        el.matches('input:not([name="botcheck"]), textarea')
+        el.matches('input:not([type="hidden"]):not([name="_honey"]), textarea')
       );
     };
 
@@ -673,7 +673,7 @@ const topicChips = [
 
     const controls = Array.from(
       form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(
-        'input:not([name="botcheck"]), textarea'
+        'input:not([type="hidden"]):not([name="_honey"]), textarea'
       )
     );
 
@@ -768,12 +768,18 @@ const topicChips = [
       event.preventDefault();
 
       // Antispam honeypot: abortar silenciosamente sin peticiones ni simulación
-      const botcheck = form.elements.namedItem('botcheck') as HTMLInputElement | null;
-      if (botcheck && botcheck.value.trim() !== '') {
+      const honeyInput = form.elements.namedItem('_honey') as HTMLInputElement | null;
+      if (honeyInput && honeyInput.value.trim() !== '') {
         return;
       }
 
       if (!form.checkValidity()) {
+        controls.forEach((el) => {
+          if (!el.validity.valid) {
+            interacted.add(el);
+            syncControlState(el, { forceShowInvalid: true });
+          }
+        });
         const firstInvalid = controls.find((el) => !el.validity.valid);
         firstInvalid?.focus();
         if (statusEl) {
@@ -783,101 +789,80 @@ const topicChips = [
         return;
       }
 
-      const endpoint = form.getAttribute('data-endpoint') || '';
       const contactEmail = form.getAttribute('data-contact-email') || 'yurgenmg@hotmail.com';
+      const endpoint =
+        form.getAttribute('data-endpoint') || `https://formsubmit.co/ajax/${contactEmail}`;
       const formData = new FormData(form);
+
+      const name = String(formData.get('name') || '').trim();
+      const email = String(formData.get('email') || '').trim();
+      const subject = String(formData.get('subject') || '').trim();
+      const message = String(formData.get('message') || '').trim();
+      const honeyValue = String(formData.get('_honey') || '');
+      const defaultSubject =
+        String(formData.get('_subject') || '').trim() ||
+        'Nuevo mensaje desde el portafolio — Yurgen Moreno';
+      const dynamicSubject = subject ? `Portafolio Yurgen Moreno — ${subject}` : defaultSubject;
+
+      const hiddenSubjectInput = document.getElementById(
+        'formsubmit-subject'
+      ) as HTMLInputElement | null;
+      if (hiddenSubjectInput) {
+        hiddenSubjectInput.value = dynamicSubject;
+      }
+
+      const payload = {
+        name,
+        email,
+        subject,
+        message,
+        _subject: dynamicSubject,
+        _template: String(formData.get('_template') || 'table'),
+        _captcha: String(formData.get('_captcha') || 'false'),
+        _honey: honeyValue,
+      };
 
       setSubmitting(true);
 
-      if (endpoint && endpoint.startsWith('https://')) {
-        if (statusEl) {
-          statusEl.className = 'min-h-5 text-xs leading-relaxed text-ink-secondary';
-          statusEl.textContent = 'Enviando mensaje...';
-        }
-
-        try {
-          const response = await fetch(endpoint, {
-            method: 'POST',
-            body: formData,
-            headers: { Accept: 'application/json' },
-          });
-
-          if (response.ok) {
-            form.reset();
-            if (statusEl) {
-              statusEl.className = 'min-h-5 text-xs leading-relaxed text-success font-medium';
-              statusEl.textContent = 'Mensaje enviado con éxito. ¡Gracias por escribir!';
-            }
-          } else if (statusEl) {
-            statusEl.className = 'min-h-5 text-xs leading-relaxed text-danger';
-            statusEl.textContent = `No se pudo enviar automáticamente. Escribe directamente a ${contactEmail}.`;
-          }
-        } catch {
-          if (statusEl) {
-            statusEl.className = 'min-h-5 text-xs leading-relaxed text-danger';
-            statusEl.textContent = `Error de red al enviar. Puedes escribir directamente a ${contactEmail}.`;
-          }
-        } finally {
-          setSubmitting(false);
-        }
-        return;
+      if (statusEl) {
+        statusEl.className = 'min-h-5 text-xs leading-relaxed text-ink-secondary';
+        statusEl.textContent = 'Enviando mensaje...';
       }
 
-      // Ruta honesta mailto: cuando no hay endpoint HTTPS configurado
       try {
-        const senderName = String(formData.get('name') || '').trim();
-        const senderEmail = String(formData.get('email') || '').trim();
-        const subject = String(formData.get('subject') || '').trim();
-        const message = String(formData.get('message') || '').trim();
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify(payload),
+        });
 
-        const formattedBody = [
-          `Nombre: ${senderName}`,
-          `Correo: ${senderEmail}`,
-          '',
-          message,
-        ].join('\n');
+        const data = (await response.json().catch(() => null)) as {
+          success?: boolean | string;
+        } | null;
+        const isSuccess =
+          response.ok &&
+          data !== null &&
+          data.success !== false &&
+          data.success !== 'false';
 
-        const mailtoUrl = `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(formattedBody)}`;
-
-        window.location.href = mailtoUrl;
-
+        if (isSuccess) {
+          form.reset();
+          if (statusEl) {
+            statusEl.className = 'min-h-5 text-xs leading-relaxed text-success font-medium';
+            statusEl.textContent =
+              '¡Mensaje enviado con éxito! Gracias por escribir; responderé en menos de 24 horas hábiles.';
+          }
+        } else if (statusEl) {
+          statusEl.className = 'min-h-5 text-xs leading-relaxed text-danger';
+          statusEl.textContent = `No se pudo enviar el mensaje en este momento. Intenta nuevamente o escribe directamente a ${contactEmail}.`;
+        }
+      } catch {
         if (statusEl) {
-          statusEl.replaceChildren();
-          statusEl.className = 'min-h-5 text-xs leading-relaxed text-ink-secondary';
-
-          const infoText = document.createElement('span');
-          infoText.textContent = `Se abrió tu cliente de correo hacia ${contactEmail}. Si no se inició, `;
-
-          const directLink = document.createElement('a');
-          directLink.href = mailtoUrl;
-          directLink.className =
-            'font-semibold text-accent-text underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring rounded-sm';
-          directLink.textContent = 'abre el enlace directo';
-
-          const separator = document.createElement('span');
-          separator.textContent = ' o ';
-
-          const copyMsgBtn = document.createElement('button');
-          copyMsgBtn.type = 'button';
-          copyMsgBtn.className =
-            'font-semibold text-accent-text underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring rounded-sm cursor-pointer';
-          copyMsgBtn.textContent = 'copia el mensaje';
-
-          copyMsgBtn.addEventListener('click', async () => {
-            const fullText = `Para: ${contactEmail}\nAsunto: ${subject}\n\n${formattedBody}`;
-            const ok = await writeClipboard(fullText);
-            if (ok) {
-              copyMsgBtn.textContent = '¡Copiado! ✓';
-              setTimeout(() => {
-                copyMsgBtn.textContent = 'copia el mensaje';
-              }, 2400);
-            }
-          });
-
-          const endDot = document.createElement('span');
-          endDot.textContent = '.';
-
-          statusEl.append(infoText, directLink, separator, copyMsgBtn, endDot);
+          statusEl.className = 'min-h-5 text-xs leading-relaxed text-danger';
+          statusEl.textContent = `No se pudo enviar el mensaje en este momento. Intenta nuevamente o escribe directamente a ${contactEmail}.`;
         }
       } finally {
         setSubmitting(false);
