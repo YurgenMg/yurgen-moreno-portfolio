@@ -1,32 +1,34 @@
 ---
 title: "Torre de Control Logística"
-summary: "Sistema integral de inteligencia operativa y automatización ETL para monitoreo en tiempo real de entregas OTIF, mermas e inventarios ABC-XYZ."
+summary: "Sistema integral de inteligencia operativa y pipeline ETL para monitoreo de KPIs logísticos (OTIF, Fill Rate, mermas) y modelado dimensional en Star Schema."
 category: "Business Intelligence & Supply Chain"
-stack: ["Power BI", "DAX", "SQL", "Python", "Power Query", "Parquet"]
+stack: ["Power BI", "DAX", "Power Query", "SQL", "Python", "Parquet"]
 repo_url: "https://github.com/YurgenMg/Torre_Control"
 demo_url: ""
 featured: true
+diagram_id: "torre-de-control"
+methodology_note: "Métricas técnicas del proyecto BI/ETL implementado para 3 departamentos operativos de La Pezcaderia SAS (2022–Actualidad): reducción del tiempo de consolidación semanal (8 h a 15 min), modelo dimensional de +100k registros y pronóstico de demanda sobre inventarios ABC-XYZ."
 key_metrics:
-  - label: "Reducción en reportería"
+  - label: "Consolidación (8 h → 15 min)"
     value: "-96%"
-  - label: "Efectividad de entregas"
-    value: "+35%"
-  - label: "Ahorro operativo"
-    value: "40 h/mes"
+  - label: "Registros en Star Schema"
+    value: "+100k"
+  - label: "Precisión predictiva demanda"
+    value: "85%"
 order: 1
 ---
 
 ### Contexto del Problema
 
-La operación logística enfrentaba una fragmentación crítica de datos entre múltiples hojas de cálculo manuales y sistemas transaccionales aislados. El equipo invertía **8 horas semanales** consolidando reportes de despacho, devoluciones y niveles de inventario, lo que generaba decisiones reactivas, pérdida de trazabilidad en logística inversa y mermas por obsolescencia.
+La operación logística enfrentaba fragmentación crítica de datos entre múltiples hojas de cálculo manuales y registros transaccionales aislados en 3 departamentos. El equipo invertía **8 horas semanales** consolidando reportes de despacho, devoluciones y niveles de inventario, dificultando la trazabilidad en logística inversa y el control oportuno de mermas.
 
 ### Arquitectura & Solución Técnica
 
 Se diseñó una arquitectura analítica basada en **esquema estrella (Star Schema)** con ingesta automatizada en Python y SQL, y capa semántica en Power BI (DAX + Power Query):
 
-- **Capa de Ingesta & Limpieza:** Scripts modulares en Python con exportación columnar a Parquet (10x–50x más rápido que CSV) y consultas SQL con CTEs y Window Functions para consolidar despachos, rutas y devoluciones.
-- **Modelo Dimensional:** Tablas de hechos (`fact_despachos`, `fact_inventarios`) conectadas a dimensiones normalizadas (`dim_clientes`, `dim_rutas`, `dim_productos`, `dim_calendario`) con segmentación ABC-XYZ.
-- **Métricas DAX de Alto Desempeño:** Cálculo dinámico de OTIF (*On-Time In-Full*), *Fill Rate*, días de cobertura y análisis de causa raíz en logística inversa.
+- **Capa de Ingesta & Limpieza:** Scripts modulares en Python con exportación columnar a **Apache Parquet** y consultas SQL avanzadas con **CTEs y Window Functions** para consolidar despachos, rutas y devoluciones.
+- **Modelo Dimensional (+100k registros):** Tablas de hechos (`fact_despachos`, `fact_inventarios`) conectadas a dimensiones normalizadas (`dim_clientes`, `dim_rutas`, `dim_productos`, `dim_calendario`) con segmentación ABC-XYZ.
+- **Capa Semántica DAX:** Cálculo dinámico de OTIF (*On-Time In-Full*), *Fill Rate*, rotación, días de cobertura y pronóstico de demanda con **85% de precisión** para reposición de inventario.
 
 ```sql
 -- Cálculo de cumplimiento OTIF y detección de cuellos de botella por ruta
@@ -56,6 +58,6 @@ GROUP BY r.region, e.tiempo_transito_min;
 
 ### Impacto & Resultados
 
-- **Reducción del 96% en tiempos de reportería:** de 8 horas manuales a **15 minutos automatizados**, liberando más de 40 horas/mes del equipo operativo.
+- **Reducción del 96% en tiempo de consolidación:** de 8 horas manuales a **15 minutos automatizados**, liberando más de 40 horas mensuales en reportería operativa.
 - **+35% en efectividad de entregas** y recuperación del **15% de activos** mediante análisis de causa raíz en logística inversa.
-- **Reducción del 20% en mermas de inventario** y ahorro anual estimado de **$10.000.000 COP** por optimización de rutas y coberturas.
+- **Reducción del 20% en mermas de inventario** y ahorro anual validado de **$10.000.000 COP** por optimización de rutas y coberturas.

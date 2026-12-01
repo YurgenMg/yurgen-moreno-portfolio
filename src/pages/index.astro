@@ -3,15 +3,17 @@ import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Hero from '../components/Hero.astro';
 import ProjectsSection from '../components/ProjectsSection.astro';
+import ExperienceSection from '../components/ExperienceSection.astro';
 import StackAndCerts from '../components/StackAndCerts.astro';
 import ContactFooter from '../components/ContactFooter.astro';
 ---
 
 <Layout>
   <Navbar />
-  <main>
+  <main id="contenido-principal" tabindex="-1" class="outline-none">
     <Hero />
     <ProjectsSection />
+    <ExperienceSection />
     <StackAndCerts />
     <ContactFooter />
   </main>

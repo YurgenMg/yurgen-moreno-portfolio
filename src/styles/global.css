@@ -2,25 +2,74 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-@theme {
+:root {
+  color-scheme: light;
+  --canvas: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-subtle: #F1F5F9;
+  --ink-primary: #0F172A;
+  --ink-secondary: #475569;
+  --border: #E2E8F0;
+  --border-strong: #64748B;
+  --accent: #0369A1;
+  --accent-contrast: #FFFFFF;
+  --accent-text: #0369A1;
+  --focus-ring: #0369A1;
+  --danger: #B91C1C;
+  --success: #15803D;
+}
+
+html.dark {
+  color-scheme: dark;
+  --canvas: #0B1120;
+  --surface: #1E293B;
+  --surface-subtle: #0F172A;
+  --ink-primary: #F8FAFC;
+  --ink-secondary: #94A3B8;
+  --border: #334155;
+  --border-strong: #64748B;
+  --accent: #0284C7;
+  --accent-contrast: #0B1120;
+  --accent-text: #38BDF8;
+  --focus-ring: #38BDF8;
+  --danger: #FCA5A5;
+  --success: #4ADE80;
+}
+
+@theme inline {
   --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-ink-primary: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+  --color-accent-contrast: var(--accent-contrast);
+  --color-focus-ring: var(--focus-ring);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    background-color: #FAFAFA;
-    color: #0F172A;
+    background-color: var(--canvas);
+    color: var(--ink-primary);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
-  html.dark {
-    background-color: #09090B;
-    color: #F8FAFC;
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -31,6 +80,37 @@
   code, pre, kbd, samp {
     font-family: var(--font-mono);
   }
+
+  :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  /* Controles de formulario: validación diferida tras interacción */
+  :is(input, textarea, select):is(:user-invalid, .user-invalid-fallback) {
+    border-color: var(--danger);
+  }
+
+  :is(input, textarea, select):is(:user-valid, .user-valid-fallback) {
+    border-color: var(--success);
+  }
+
+  :is(input, textarea, select):is(:user-invalid, .user-invalid-fallback) + .field-error {
+    display: flex;
+  }
+}
+
+/* Utilidad accesible: oculta visualmente pero conserva acceso para lectores de pantalla y foco */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
 }
 
 /* Shiki dual-theme support for Light / Dark */
@@ -42,15 +122,11 @@ html.dark .astro-code span {
 
 .astro-code {
   border-radius: 0.5rem;
-  border: 1px solid #E2E8F0;
+  border: 1px solid var(--border);
   padding: 1rem 1.25rem;
   font-size: 0.8125rem;
   line-height: 1.6;
   overflow-x: auto;
-}
-
-html.dark .astro-code {
-  border-color: #27272A;
 }
 
 /* Case Study Prose Styling */
@@ -60,38 +136,26 @@ html.dark .astro-code {
   font-weight: 700;
   margin-top: 1.75rem;
   margin-bottom: 0.625rem;
-  color: #0F172A;
+  color: var(--ink-primary);
   display: flex;
   align-items: center;
   gap: 0.5rem;
 }
 
-html.dark .case-prose h3 {
-  color: #F8FAFC;
-}
-
 .case-prose p {
   font-size: 0.9375rem;
   line-height: 1.7;
-  color: #475569;
+  color: var(--ink-secondary);
   margin-bottom: 1rem;
-}
-
-html.dark .case-prose p {
-  color: #94A3B8;
 }
 
 .case-prose ul {
   list-style-type: disc;
   padding-left: 1.25rem;
   margin-bottom: 1rem;
-  color: #475569;
+  color: var(--ink-secondary);
   font-size: 0.9375rem;
   line-height: 1.7;
-}
-
-html.dark .case-prose ul {
-  color: #94A3B8;
 }
 
 .case-prose li {
@@ -99,14 +163,17 @@ html.dark .case-prose ul {
 }
 
 .case-prose strong {
-  color: #0F172A;
+  color: var(--ink-primary);
   font-weight: 600;
-}
-
-html.dark .case-prose strong {
-  color: #F8FAFC;
 }
 
 .case-prose pre {
   margin: 1rem 0 1.25rem 0;
+}
+
+@media (forced-colors: active) {
+  .nav-link[aria-current="location"] {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
 }

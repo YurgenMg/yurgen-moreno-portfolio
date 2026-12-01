@@ -1,0 +1,237 @@
+---
+interface Props {
+  diagramId: 'torre-de-control' | 'mi-busqueda-laboral' | 'onproduction-app';
+  variant?: 'compact' | 'full';
+}
+
+interface DiagramStage {
+  step: string;
+  titleLines: string[];
+  detailLines: string[];
+  highlight?: boolean;
+}
+
+interface DiagramSpec {
+  title: string;
+  desc: string;
+  caption: string;
+  stages: [DiagramStage, DiagramStage, DiagramStage, DiagramStage];
+}
+
+const { diagramId, variant = 'full' } = Astro.props;
+
+const DIAGRAMS: Record<Props['diagramId'], DiagramSpec> = {
+  'torre-de-control': {
+    title: 'Arquitectura ETL y BI de Torre de Control Logística',
+    desc: 'Flujo de datos en cuatro etapas: Fuentes ERP y CSV hacia Python ETL y Apache Parquet, modelado en SQL CTEs y Star Schema de más de 100 mil registros, y capa semántica en Power BI con métricas DAX OTIF y ABC-XYZ.',
+    caption:
+      'Flujo de extremo a extremo: Fuentes ERP/CSV → Python ETL & Parquet → SQL CTEs + Star Schema (+100k registros) → Power BI (DAX / OTIF / ABC-XYZ).',
+    stages: [
+      {
+        step: '01 · ORIGEN',
+        titleLines: ['Fuentes ERP / CSV'],
+        detailLines: ['Despachos, rutas', 'e inventarios'],
+      },
+      {
+        step: '02 · TRANSFORMACIÓN',
+        titleLines: ['Python ETL', '& Apache Parquet'],
+        detailLines: ['Limpieza y formato', 'columnar rápido'],
+      },
+      {
+        step: '03 · MODELO',
+        titleLines: ['SQL CTEs +', 'Star Schema'],
+        detailLines: ['+100k registros', 'Hechos y dimensiones'],
+      },
+      {
+        step: '04 · BI',
+        titleLines: ['Power BI (DAX)'],
+        detailLines: ['OTIF · Fill Rate', 'Pronóstico ABC-XYZ'],
+        highlight: true,
+      },
+    ],
+  },
+  'mi-busqueda-laboral': {
+    title: 'Arquitectura del Pipeline SSOT e IA de mi-busqueda-laboral',
+    desc: 'Flujo automatizado en cuatro etapas: ingesta desde 4 fuentes LATAM, sanitización contra texto oculto y deduplicación determinista, sincronización SSOT YAML a JSON Schema v1.0.0 con Google Gemini, y scoring mayor o igual a 80 con generación de CVs ATS cada 6 horas.',
+    caption:
+      'Flujo de extremo a extremo: 4 Fuentes LATAM → Sanitización & Deduplicación → SSOT YAML/JSON Schema + Gemini IA → Scoring >= 80 & CVs ATS (GitHub Actions cada 6 h).',
+    stages: [
+      {
+        step: '01 · INGESTA',
+        titleLines: ['4 Fuentes LATAM'],
+        detailLines: ['Get on Board · Remotive', 'Torre · LinkedIn/Indeed'],
+      },
+      {
+        step: '02 · CALIDAD',
+        titleLines: ['Sanitización', '& Deduplicación'],
+        detailLines: ['posting_guard.py', 'job_key + scrape_state'],
+      },
+      {
+        step: '03 · SSOT & IA',
+        titleLines: ['SSOT YAML/JSON', '+ Gemini IA'],
+        detailLines: ['JSON Resume v1.0.0', 'Decisions & Interactions'],
+      },
+      {
+        step: '04 · SALIDA ATS',
+        titleLines: ['Scoring >= 80', '& CVs ATS'],
+        detailLines: ['Actions cada 6 h', '72 suites verificadas'],
+        highlight: true,
+      },
+    ],
+  },
+  'onproduction-app': {
+    title: 'Arquitectura ETL Tipada de OnProduction App',
+    desc: 'Flujo de datos en cuatro etapas: captura operativa tipada, validación del 100 por ciento del esquema con Dataclasses, persistencia relacional en SQLAlchemy y PostgreSQL, y exportación columnar Parquet de 10x a 50x más rápida en contenedores Docker.',
+    caption:
+      'Flujo de extremo a extremo: Captura Operativa Tipada → Validación Dataclasses → SQLAlchemy / PostgreSQL → Exportación Parquet (10x–50x) & Docker.',
+    stages: [
+      {
+        step: '01 · CAPTURA',
+        titleLines: ['Captura Operativa', 'Tipada'],
+        detailLines: ['Eventos de planta', 'y control por lote'],
+      },
+      {
+        step: '02 · VALIDACIÓN',
+        titleLines: ['Validación', 'Dataclasses'],
+        detailLines: ['100% esquema previo', 'a la persistencia'],
+      },
+      {
+        step: '03 · PERSISTENCIA',
+        titleLines: ['SQLAlchemy', '/ PostgreSQL'],
+        detailLines: ['Modelo relacional', 'normalizado'],
+      },
+      {
+        step: '04 · ANALÍTICA',
+        titleLines: ['Parquet (10x–50x)', '& Docker'],
+        detailLines: ['Exportación columnar', 'y despliegue portable'],
+        highlight: true,
+      },
+    ],
+  },
+};
+
+const spec = DIAGRAMS[diagramId];
+const titleId = `diagram-title-${diagramId}-${variant}`;
+const descId = `diagram-desc-${diagramId}-${variant}`;
+
+const BOX_XS = [8, 232, 456, 680] as const;
+const BOX_W = 188;
+const BOX_H = 122;
+const BOX_Y = 10;
+const ARROW_XS = [
+  { x1: 202, x2: 224 },
+  { x1: 426, x2: 448 },
+  { x1: 650, x2: 672 },
+] as const;
+const ARROW_Y = BOX_Y + BOX_H / 2;
+---
+
+<figure
+  class:list={[
+    'rounded-lg border border-border bg-surface-subtle',
+    variant === 'compact' ? 'p-3 sm:p-4' : 'mb-6 p-4 sm:p-5',
+  ]}
+>
+  <div class="mb-2 flex items-center justify-between gap-2">
+    <span class="font-mono text-[11px] uppercase tracking-wider text-accent-text">
+      Arquitectura del Pipeline
+    </span>
+    <span class="font-mono text-[11px] text-ink-secondary">
+      4 etapas · E2E
+    </span>
+  </div>
+
+  <svg
+    role="img"
+    viewBox="0 0 876 142"
+    aria-labelledby={titleId}
+    aria-describedby={descId}
+    class="block h-auto w-full select-none"
+  >
+    <title id={titleId}>{spec.title}</title>
+    <desc id={descId}>{spec.desc}</desc>
+
+    {
+      ARROW_XS.map(({ x1, x2 }) => (
+        <g aria-hidden="true">
+          <line
+            x1={x1}
+            y1={ARROW_Y}
+            x2={x2 - 4}
+            y2={ARROW_Y}
+            stroke="var(--accent-text)"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+          <polygon
+            points={`${x2 - 6},${ARROW_Y - 5} ${x2 + 2},${ARROW_Y} ${x2 - 6},${ARROW_Y + 5}`}
+            fill="var(--accent-text)"
+          />
+        </g>
+      ))
+    }
+
+    {
+      spec.stages.map((stage, idx) => {
+        const x = BOX_XS[idx];
+        const isTwoLineTitle = stage.titleLines.length > 1;
+        return (
+          <g>
+            <rect
+              x={x}
+              y={BOX_Y}
+              width={BOX_W}
+              height={BOX_H}
+              rx="10"
+              fill="var(--surface)"
+              stroke={stage.highlight ? 'var(--accent-text)' : 'var(--border)'}
+              stroke-width={stage.highlight ? '1.75' : '1.25'}
+            />
+            <text
+              x={x + 14}
+              y={BOX_Y + 24}
+              font-size="10.5"
+              font-weight="600"
+              letter-spacing="0.06em"
+              fill="var(--accent-text)"
+              style="font-family: var(--font-mono);"
+            >
+              {stage.step}
+            </text>
+            {stage.titleLines.map((line, lineIdx) => (
+              <text
+                x={x + 14}
+                y={BOX_Y + (isTwoLineTitle ? 48 + lineIdx * 17 : 54)}
+                font-size="13.5"
+                font-weight="700"
+                fill="var(--ink-primary)"
+                style="font-family: var(--font-display);"
+              >
+                {line}
+              </text>
+            ))}
+            {stage.detailLines.map((line, detailIdx) => (
+              <text
+                x={x + 14}
+                y={BOX_Y + 90 + detailIdx * 15}
+                font-size="11"
+                fill="var(--ink-secondary)"
+                style="font-family: var(--font-sans);"
+              >
+                {line}
+              </text>
+            ))}
+          </g>
+        );
+      })
+    }
+  </svg>
+
+  {
+    variant === 'full' && (
+      <figcaption class="mt-3 border-t border-border pt-2.5 text-xs leading-relaxed text-ink-secondary">
+        {spec.caption}
+      </figcaption>
+    )
+  }
+</figure>

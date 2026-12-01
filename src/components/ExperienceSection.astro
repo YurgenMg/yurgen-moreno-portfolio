@@ -1,0 +1,92 @@
+---
+const experiences = [
+  {
+    company: 'La Pezcaderia SAS',
+    role: 'Coordinador de Logística & Data Analyst',
+    period: 'abr. 2022 — Presente',
+    location: 'Bucaramanga, Colombia',
+    summary:
+      'Rol híbrido liderando operaciones logísticas e implementando soluciones data-driven para automatización de reportería, analítica de inventarios y KPIs.',
+    achievements: [
+      'Reducción del 96% en tiempos de reporte (de 8 horas a 15 minutos), ahorrando +40 horas/mes mediante flujos automatizados en SQL (CTEs, Window Functions), Python y Google Cloud.',
+      'Dashboards ejecutivos en Power BI (DAX, Power Query, Star Schema) para KPIs críticos (OTIF, fill rate, rotación y días de inventario) con visibilidad en tiempo real por región.',
+      "Eficiencia operativa de +35% en efectividad de entregas y ahorro anual validado de $10'000.000 COP mediante optimización de rutas y recursos.",
+      'Análisis de causa raíz en logística inversa: recuperación del 15% de activos, reducción del 20% en mermas de inventario y +30% de precisión en tracking.',
+      'Sistema predictivo de demanda con 85% de precisión y base de datos centralizada para 3 departamentos.',
+    ],
+  },
+  {
+    company: 'CDA La Virgen',
+    role: 'Auditor Técnico de Registros Vehiculares & Gobernanza de Datos',
+    period: 'ene. 2014 — mar. 2022',
+    location: 'Bucaramanga, Colombia',
+    summary:
+      'Más de 8 años auditando mensualmente registros técnicos vehiculares en plataformas estatales (RUNT) con estricto control de calidad, trazabilidad y cumplimiento regulatorio.',
+    achievements: [
+      'Auditoría mensual de registros técnicos de más de 1.000 vehículos en plataformas estatales (RUNT).',
+      'Logro de 7 años consecutivos con 100% de cumplimiento regulatorio sin observaciones.',
+    ],
+  },
+];
+---
+
+<section id="experiencia" class="border-b border-border">
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+    <div class="mb-12 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-widest text-accent-text">
+          02 / Trayectoria Profesional
+        </p>
+        <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-ink-primary sm:text-4xl">
+          Experiencia Profesional
+        </h2>
+      </div>
+      <p class="max-w-md text-sm leading-relaxed text-ink-secondary">
+        Más de 12 años combinando gobernanza del dato regulado y analítica aplicada a operaciones logísticas con métricas verificables.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+      {
+        experiences.map((exp) => (
+          <article class="flex flex-col justify-between rounded-lg border border-border bg-surface p-6 sm:p-8 transition duration-200 hover:-translate-y-0.5 hover:border-accent/60 motion-reduce:hover:translate-y-0">
+            <div>
+              <header class="border-b border-border pb-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-mono text-xs font-semibold uppercase tracking-wider text-accent-text">
+                    {exp.company}
+                  </span>
+                  <span class="font-mono text-xs text-ink-secondary">
+                    {exp.period}
+                  </span>
+                </div>
+                <h3 class="mt-2 font-display text-xl font-bold text-ink-primary">
+                  {exp.role}
+                </h3>
+                <p class="mt-1 font-mono text-xs text-ink-secondary">
+                  {exp.location}
+                </p>
+              </header>
+
+              <p class="mt-4 text-sm leading-relaxed text-ink-secondary">
+                {exp.summary}
+              </p>
+
+              <ul class="mt-5 space-y-2.5 text-sm leading-relaxed text-ink-secondary">
+                {exp.achievements.map((item) => (
+                  <li class="flex items-start gap-2.5">
+                    <span
+                      class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-text"
+                      aria-hidden="true"
+                    ></span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

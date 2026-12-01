@@ -7,10 +7,14 @@ interface Props {
   canonicalURL?: string;
 }
 
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
+
 const {
-  title = 'Yurgen Moreno | Data Analyst & BI Specialist — Portafolio Ejecutivo',
-  description = 'Especialista en Análisis de Datos, Business Intelligence y Automatización ETL. Diseño soluciones data-driven orientadas a ROI, Power BI, SQL y Python. Disponible 100% remoto en LATAM.',
-  canonicalURL = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : 'https://yurgenmg.vercel.app/',
+  title = 'Yurgen Moreno | Data & BI Specialist — Portafolio Ejecutivo',
+  description = 'Data & BI Specialist en Bucaramanga, Colombia. Diseño arquitecturas ETL en Python y SQL, modelado Star Schema y tableros ejecutivos en Power BI (DAX) orientados a ROI. Disponible 100% remoto en LATAM.',
+  canonicalURL = Astro.site
+    ? new URL(Astro.url.pathname, Astro.site).toString()
+    : 'https://yurgenmg.github.io/yurgen-moreno-portfolio/',
 } = Astro.props;
 
 const personSchema = {
@@ -18,9 +22,9 @@ const personSchema = {
   '@type': 'Person',
   name: 'Yurgen Moreno',
   alternateName: 'YurgenMg',
-  jobTitle: 'Data Analyst & BI Specialist',
+  jobTitle: 'Data & BI Specialist',
   description:
-    'Especialista en Análisis de Datos, Business Intelligence, Power BI, SQL y Python con enfoque en ROI, automatización de reportería y gobernanza del dato.',
+    'Data & BI Specialist enfocado en Business Intelligence (Power BI, DAX, Star Schema), SQL avanzado, pipelines ETL en Python, gobernanza del dato y Supply Chain Analytics.',
   url: canonicalURL,
   email: 'mailto:yurgenmg@hotmail.com',
   address: {
@@ -37,11 +41,14 @@ const personSchema = {
     'Business Intelligence',
     'Power BI',
     'DAX',
+    'Star Schema',
     'SQL',
     'Python',
     'ETL Pipelines',
+    'Apache Parquet',
+    'PostgreSQL',
     'Supply Chain Analytics',
-    'Databricks Lakehouse',
+    'Data Governance',
   ],
 };
 ---
@@ -51,27 +58,29 @@ const personSchema = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="generator" content={Astro.generator} />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <meta name="author" content="Yurgen Moreno (YurgenMg)" />
-    <link rel="canonical" href={canonicalURL} />
-    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/favicon.svg`} />
-
-    <!-- Anti-FOUC: lee localStorage o preferencia del sistema antes de pintar -->
+    <meta name="color-scheme" content="light dark" />
+    <!-- Anti-FOUC: aplica preferencia guardada o del sistema antes del primer pintado -->
     <script is:inline>
       (function () {
         try {
           var saved = localStorage.getItem('theme');
           var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-          if (saved === 'dark' || (!saved && prefersDark)) {
-            document.documentElement.classList.add('dark');
-          } else {
-            document.documentElement.classList.remove('dark');
+          var useDark = saved === 'dark' || (saved !== 'light' && prefersDark);
+          document.documentElement.classList.toggle('dark', useDark);
+          var meta = document.querySelector('meta[name="color-scheme"]');
+          if (meta) {
+            meta.setAttribute('content', saved === 'dark' || saved === 'light' ? saved : 'light dark');
           }
         } catch (e) {}
       })();
     </script>
+
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Yurgen Moreno (YurgenMg)" />
+    <link rel="canonical" href={canonicalURL} />
+    <link rel="icon" type="image/svg+xml" href={`${baseUrl}/favicon.svg`} />
 
     <!-- Tipografía Editorial: Plus Jakarta Sans, Inter & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -87,7 +96,7 @@ const personSchema = {
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:site_name" content="Yurgen Moreno — Data & BI" />
+    <meta property="og:site_name" content="Yurgen Moreno — Data & BI Specialist" />
 
     <!-- Twitter Cards -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -97,7 +106,13 @@ const personSchema = {
     <!-- JSON-LD Person Schema -->
     <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
   </head>
-  <body class="min-h-screen bg-[#FAFAFA] text-[#0F172A] dark:bg-[#09090B] dark:text-[#F8FAFC] transition-colors duration-200 selection:bg-[#0369A1]/15 selection:text-[#0369A1] dark:selection:bg-[#38BDF8]/20 dark:selection:text-[#38BDF8]">
+  <body class="min-h-screen bg-canvas text-ink-primary transition-colors duration-200 selection:bg-accent/15 selection:text-accent-text">
+    <a
+      href="#contenido-principal"
+      class="visually-hidden focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:inline-flex focus:items-center focus:rounded-md focus:border focus:border-border focus:bg-surface focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-ink-primary focus:shadow-lg"
+    >
+      Saltar al contenido principal
+    </a>
     <slot />
   </body>
 </html>

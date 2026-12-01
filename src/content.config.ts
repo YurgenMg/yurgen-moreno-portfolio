@@ -11,12 +11,14 @@ const projects = defineCollection({
     repo_url: z.string().url(),
     demo_url: z.string().url().optional().or(z.literal('')),
     featured: z.boolean().default(true),
+    diagram_id: z.enum(['torre-de-control', 'mi-busqueda-laboral', 'onproduction-app']),
+    methodology_note: z.string().optional(),
     key_metrics: z.array(
       z.object({
         label: z.string(),
         value: z.string(),
       })
-    ),
+    ).length(3),
     order: z.number().int(),
   }),
 });

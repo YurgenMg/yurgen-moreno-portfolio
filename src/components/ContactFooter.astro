@@ -1,43 +1,345 @@
 ---
-const formEndpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || 'https://formspree.io/f/tu-endpoint-aqui';
+const rawEndpoint = import.meta.env.PUBLIC_FORM_ENDPOINT?.trim() ?? '';
+const isFormConfigured = Boolean(
+  rawEndpoint &&
+    rawEndpoint.startsWith('https://') &&
+    !rawEndpoint.includes('tu-endpoint-aqui')
+);
 const contactEmail = 'yurgenmg@hotmail.com';
+const linkedinUrl = 'https://www.linkedin.com/in/yurgenmg/';
+const githubUrl = 'https://github.com/YurgenMg';
+
+const topicChips = [
+  {
+    id: 'vacante-remota',
+    label: 'Vacante Remota',
+    subject: 'Oportunidad de vacante remota — Data & BI Specialist',
+    template:
+      'Hola Yurgen, nos gustaría conversar sobre una vacante remota de Data & BI Specialist. El equipo trabaja actualmente con...',
+  },
+  {
+    id: 'consultoria-bi',
+    label: 'Consultoría BI',
+    subject: 'Consulta sobre proyecto o consultoría en Business Intelligence',
+    template:
+      'Hola Yurgen, requerimos apoyo en modelado dimensional, automatización de reportería o tableros ejecutivos en Power BI para...',
+  },
+  {
+    id: 'entrevista-tecnica',
+    label: 'Entrevista Técnica',
+    subject: 'Invitación a entrevista técnica — Yurgen Moreno',
+    template:
+      'Hola Yurgen, revisamos tu portafolio y queremos coordinar una entrevista técnica. Nuestra disponibilidad sugerida es...',
+  },
+];
 ---
 
-<section id="contacto" class="border-b border-[#E2E8F0] dark:border-[#27272A]">
+<section id="contacto" class="border-b border-border">
   <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
     <div class="grid grid-cols-1 gap-12 lg:grid-cols-12">
       <!-- Información de contacto directa -->
       <div class="lg:col-span-5">
-        <p class="font-mono text-xs uppercase tracking-widest text-[#0369A1] dark:text-[#38BDF8]">
-          04 / Contacto Directo
+        <p class="font-mono text-xs uppercase tracking-widest text-accent-text">
+          05 / Contacto Directo
         </p>
-        <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-[#0F172A] dark:text-[#F8FAFC] sm:text-4xl">
+        <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-ink-primary sm:text-4xl">
           Conversemos sobre tu próximo proyecto de datos.
         </h2>
-        <p class="mt-4 text-sm leading-relaxed text-[#475569] dark:text-[#94A3B8] sm:text-base">
-          Disponible para posiciones remotas en LATAM como Data Analyst, BI Specialist o Data Engineer Junior. Respondo en menos de 24 horas hábiles.
+        <p class="mt-4 text-sm leading-relaxed text-ink-secondary sm:text-base">
+          Disponible 100% remoto desde Colombia como <strong class="font-semibold text-ink-primary">Data &amp; BI Specialist</strong> para equipos en LATAM o alcance internacional. Respondo en menos de 24 horas hábiles.
         </p>
 
-        <!-- Copiado rápido de correo -->
-        <div class="mt-8 rounded-lg border border-[#E2E8F0] dark:border-[#27272A] bg-[#FFFFFF] dark:bg-[#121215] p-5">
-          <span class="font-mono text-[11px] uppercase tracking-wider text-[#475569] dark:text-[#94A3B8]">
-            Correo Electrónico
-          </span>
-          <div class="mt-2 flex flex-wrap items-center justify-between gap-3">
-            <a
-              href={`mailto:${contactEmail}`}
-              class="font-mono text-sm font-medium text-[#0F172A] dark:text-[#F8FAFC] hover:text-[#0369A1] dark:hover:text-[#38BDF8]"
+        <!-- Proximidad (Gestalt) & Fitts: Canales Directos -->
+        <div class="mt-8 rounded-xl border border-border bg-surface p-6">
+          <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-ink-secondary">
+            Canales Directos
+          </h3>
+
+          <div class="mt-4">
+            <span class="block text-xs font-medium text-ink-secondary">
+              Correo electrónico
+            </span>
+            <div class="mt-2 flex flex-wrap items-center justify-between gap-3">
+              <a
+                href={`mailto:${contactEmail}`}
+                class="rounded-sm font-mono text-sm font-medium text-ink-primary underline-offset-4 hover:text-accent-text hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface transition-colors"
+              >
+                {contactEmail}
+              </a>
+
+              <div class="flex items-center">
+                <button
+                  id="copy-email-btn"
+                  type="button"
+                  data-email={contactEmail}
+                  class="inline-flex min-h-11 items-center gap-2 rounded-lg border border-border bg-surface-subtle px-3.5 py-2 font-mono text-xs font-medium text-ink-primary hover:border-accent hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface transition-all cursor-pointer"
+                >
+                  <svg
+                    data-copy-icon
+                    class="h-3.5 w-3.5 shrink-0"
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                  </svg>
+                  <svg
+                    data-check-icon
+                    class="hidden h-3.5 w-3.5 shrink-0 text-success"
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 6 9 17l-5-5"></path>
+                  </svg>
+                  <span id="copy-email-label">Copiar</span>
+                </button>
+                <span
+                  id="copy-email-status"
+                  role="status"
+                  aria-live="polite"
+                  class="visually-hidden"
+                ></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-5 border-t border-border pt-5">
+            <span class="block text-xs font-medium text-ink-secondary">
+              Perfiles profesionales
+            </span>
+            <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <a
+                href={linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-11 items-center justify-center gap-2.5 rounded-lg border border-border bg-surface-subtle px-4 py-2.5 text-sm font-medium text-ink-primary hover:border-accent hover:text-accent-text hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface transition-all"
+              >
+                <svg
+                  class="h-4 w-4 shrink-0"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                  <rect width="4" height="12" x="2" y="9"></rect>
+                  <circle cx="4" cy="4" r="2"></circle>
+                </svg>
+                <span>LinkedIn</span>
+                <span class="sr-only"> (se abre en una nueva pestaña)</span>
+              </a>
+
+              <a
+                href={githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-11 items-center justify-center gap-2.5 rounded-lg border border-border bg-surface-subtle px-4 py-2.5 text-sm font-medium text-ink-primary hover:border-accent hover:text-accent-text hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface transition-all"
+              >
+                <svg
+                  class="h-4 w-4 shrink-0"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+                  <path d="M9 18c-4.51 2-5-2-7-2"></path>
+                </svg>
+                <span>GitHub</span>
+                <span class="sr-only"> (se abre en una nueva pestaña)</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Formulario de contacto -->
+      <div class="lg:col-span-7">
+        <form
+          id="contact-form"
+          action={isFormConfigured ? rawEndpoint : `mailto:${contactEmail}`}
+          method="POST"
+          data-endpoint={isFormConfigured ? rawEndpoint : undefined}
+          data-contact-email={contactEmail}
+          aria-labelledby="contact-form-heading"
+          class="rounded-xl border border-border bg-surface p-6 sm:p-8"
+        >
+          <h3 id="contact-form-heading" class="font-display text-lg font-bold text-ink-primary">
+            Envíame un mensaje
+          </h3>
+
+          <!-- Honeypot antispam oculto de lectores de pantalla y teclado -->
+          <div class="sr-only pointer-events-none" aria-hidden="true">
+            <label for="website-check">No llenar</label>
+            <input
+              id="website-check"
+              name="botcheck"
+              type="text"
+              tabindex="-1"
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
+            <div>
+              <label
+                for="nombre"
+                class="block text-xs font-semibold uppercase tracking-wider text-ink-secondary"
+              >
+                Nombre completo <span class="text-danger" aria-hidden="true">*</span>
+              </label>
+              <input
+                id="nombre"
+                name="name"
+                type="text"
+                required
+                minlength="2"
+                autocomplete="name"
+                enterkeyhint="next"
+                placeholder="Ej. Ana Rodríguez"
+                data-error="nombre-error"
+                aria-invalid="false"
+                class="contact-control mt-2 min-h-12 w-full rounded-lg border border-border-strong bg-surface-subtle px-3.5 py-2.5 text-base sm:text-sm text-ink-primary placeholder:text-ink-secondary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:border-accent transition-colors"
+              />
+              <p id="nombre-error" class="field-error mt-1.5 items-start gap-1.5 text-xs font-medium text-danger">
+                <svg
+                  class="mt-0.5 h-3.5 w-3.5 shrink-0"
+                  role="img"
+                  aria-label="Error"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" x2="12" y1="8" y2="12"></line>
+                  <line x1="12" x2="12.01" y1="16" y2="16"></line>
+                </svg>
+                <span>Ingresa tu nombre completo (mínimo 2 caracteres).</span>
+              </p>
+            </div>
+
+            <div>
+              <label
+                for="correo"
+                class="block text-xs font-semibold uppercase tracking-wider text-ink-secondary"
+              >
+                Correo electrónico <span class="text-danger" aria-hidden="true">*</span>
+              </label>
+              <span id="correo-hint" class="mt-1 block text-xs text-ink-secondary">
+                Formato: nombre@empresa.com
+              </span>
+              <input
+                id="correo"
+                name="email"
+                type="email"
+                required
+                autocomplete="email"
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+                enterkeyhint="next"
+                placeholder="ana.rodriguez@empresa.com"
+                aria-describedby="correo-hint"
+                data-error="correo-error"
+                aria-invalid="false"
+                class="contact-control mt-1.5 min-h-12 w-full rounded-lg border border-border-strong bg-surface-subtle px-3.5 py-2.5 text-base sm:text-sm text-ink-primary placeholder:text-ink-secondary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:border-accent transition-colors"
+              />
+              <p id="correo-error" class="field-error mt-1.5 items-start gap-1.5 text-xs font-medium text-danger">
+                <svg
+                  class="mt-0.5 h-3.5 w-3.5 shrink-0"
+                  role="img"
+                  aria-label="Error"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" x2="12" y1="8" y2="12"></line>
+                  <line x1="12" x2="12.01" y1="16" y2="16"></line>
+                </svg>
+                <span>Ingresa un correo válido en formato nombre@empresa.com.</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Ley de Hick: Chips de selección rápida -->
+          <div class="mt-6" role="group" aria-labelledby="topic-chips-label">
+            <p
+              id="topic-chips-label"
+              class="text-xs font-semibold uppercase tracking-wider text-ink-secondary"
             >
-              {contactEmail}
-            </a>
-            <button
-              id="copy-email-btn"
-              type="button"
-              data-email={contactEmail}
-              class="inline-flex h-8 items-center gap-1.5 rounded border border-[#E2E8F0] dark:border-[#27272A] bg-[#FAFAFA] dark:bg-[#09090B] px-3 font-mono text-xs font-medium text-[#0F172A] dark:text-[#F8FAFC] hover:border-[#0369A1] dark:hover:border-[#38BDF8] transition-colors cursor-pointer"
+              Selección rápida de motivo
+            </p>
+            <div class="mt-2.5 flex flex-wrap gap-2.5">
+              {
+                topicChips.map((chip) => (
+                  <button
+                    type="button"
+                    data-topic-chip
+                    data-subject={chip.subject}
+                    data-template={chip.template}
+                    aria-pressed="false"
+                    class="inline-flex min-h-11 items-center rounded-lg border border-border bg-surface-subtle px-3.5 py-2 text-xs font-medium text-ink-secondary hover:border-accent hover:text-ink-primary hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface aria-pressed:border-accent aria-pressed:bg-accent/10 aria-pressed:font-semibold aria-pressed:text-accent-text transition-all cursor-pointer"
+                  >
+                    {chip.label}
+                  </button>
+                ))
+              }
+            </div>
+          </div>
+
+          <div class="mt-6">
+            <label
+              for="asunto"
+              class="block text-xs font-semibold uppercase tracking-wider text-ink-secondary"
             >
+              Asunto <span class="text-danger" aria-hidden="true">*</span>
+            </label>
+            <input
+              id="asunto"
+              name="subject"
+              type="text"
+              required
+              minlength="4"
+              enterkeyhint="next"
+              placeholder="Ej. Vacante Remota Data & BI Specialist"
+              data-error="asunto-error"
+              aria-invalid="false"
+              class="contact-control mt-2 min-h-12 w-full rounded-lg border border-border-strong bg-surface-subtle px-3.5 py-2.5 text-base sm:text-sm text-ink-primary placeholder:text-ink-secondary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:border-accent transition-colors"
+            />
+            <p id="asunto-error" class="field-error mt-1.5 items-start gap-1.5 text-xs font-medium text-danger">
               <svg
-                class="h-3.5 w-3.5"
+                class="mt-0.5 h-3.5 w-3.5 shrink-0"
+                role="img"
+                aria-label="Error"
                 xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 24 24"
                 fill="none"
@@ -45,106 +347,81 @@ const contactEmail = 'yurgenmg@hotmail.com';
                 stroke-width="2"
                 stroke-linecap="round"
                 stroke-linejoin="round"
-                aria-hidden="true"
               >
-                <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
-                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" x2="12" y1="8" y2="12"></line>
+                <line x1="12" x2="12.01" y1="16" y2="16"></line>
               </svg>
-              <span>Copiar</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="mt-6 flex items-center gap-5 text-sm font-medium">
-          <a
-            href="https://www.linkedin.com/in/yurgenmg/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-[#475569] hover:text-[#0369A1] dark:text-[#94A3B8] dark:hover:text-[#38BDF8] transition-colors"
-          >
-            LinkedIn ↗
-          </a>
-          <a
-            href="https://github.com/YurgenMg"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-[#475569] hover:text-[#0369A1] dark:text-[#94A3B8] dark:hover:text-[#38BDF8] transition-colors"
-          >
-            GitHub ↗
-          </a>
-        </div>
-      </div>
-
-      <!-- Formulario configurable (Web3Forms / Formspree) -->
-      <div class="lg:col-span-7">
-        <form
-          id="contact-form"
-          action={formEndpoint}
-          method="POST"
-          data-endpoint={formEndpoint}
-          class="rounded-lg border border-[#E2E8F0] dark:border-[#27272A] bg-[#FFFFFF] dark:bg-[#121215] p-6 sm:p-8"
-        >
-          <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
-            <div>
-              <label
-                for="nombre"
-                class="block text-xs font-semibold uppercase tracking-wider text-[#475569] dark:text-[#94A3B8]"
-              >
-                Nombre completo
-              </label>
-              <input
-                id="nombre"
-                name="name"
-                type="text"
-                required
-                placeholder="Ej. Carolina Méndez"
-                class="mt-2 w-full rounded-md border border-[#E2E8F0] dark:border-[#27272A] bg-[#FAFAFA] dark:bg-[#09090B] px-3.5 py-2.5 text-sm text-[#0F172A] dark:text-[#F8FAFC] placeholder:text-[#475569]/60 dark:placeholder:text-[#94A3B8]/50 focus:border-[#0369A1] dark:focus:border-[#38BDF8] focus:outline-none"
-              />
-            </div>
-
-            <div>
-              <label
-                for="correo"
-                class="block text-xs font-semibold uppercase tracking-wider text-[#475569] dark:text-[#94A3B8]"
-              >
-                Correo corporativo
-              </label>
-              <input
-                id="correo"
-                name="email"
-                type="email"
-                required
-                placeholder="carolina@empresa.com"
-                class="mt-2 w-full rounded-md border border-[#E2E8F0] dark:border-[#27272A] bg-[#FAFAFA] dark:bg-[#09090B] px-3.5 py-2.5 text-sm text-[#0F172A] dark:text-[#F8FAFC] placeholder:text-[#475569]/60 dark:placeholder:text-[#94A3B8]/50 focus:border-[#0369A1] dark:focus:border-[#38BDF8] focus:outline-none"
-              />
-            </div>
+              <span>Indica un asunto de al menos 4 caracteres.</span>
+            </p>
           </div>
 
-          <div class="mt-5">
+          <div class="mt-6">
             <label
               for="mensaje"
-              class="block text-xs font-semibold uppercase tracking-wider text-[#475569] dark:text-[#94A3B8]"
+              class="block text-xs font-semibold uppercase tracking-wider text-ink-secondary"
             >
-              Mensaje o detalle de la vacante
+              Mensaje o detalle del proyecto <span class="text-danger" aria-hidden="true">*</span>
             </label>
             <textarea
               id="mensaje"
               name="message"
               rows="4"
               required
+              minlength="10"
               placeholder="Cuéntame sobre el equipo, los retos de datos o el proceso de selección..."
-              class="mt-2 w-full rounded-md border border-[#E2E8F0] dark:border-[#27272A] bg-[#FAFAFA] dark:bg-[#09090B] px-3.5 py-2.5 text-sm text-[#0F172A] dark:text-[#F8FAFC] placeholder:text-[#475569]/60 dark:placeholder:text-[#94A3B8]/50 focus:border-[#0369A1] dark:focus:border-[#38BDF8] focus:outline-none"
+              data-error="mensaje-error"
+              aria-invalid="false"
+              class="contact-control mt-2 w-full rounded-lg border border-border-strong bg-surface-subtle px-3.5 py-2.5 text-base sm:text-sm text-ink-primary placeholder:text-ink-secondary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:border-accent transition-colors"
             ></textarea>
+            <p id="mensaje-error" class="field-error mt-1.5 items-start gap-1.5 text-xs font-medium text-danger">
+              <svg
+                class="mt-0.5 h-3.5 w-3.5 shrink-0"
+                role="img"
+                aria-label="Error"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" x2="12" y1="8" y2="12"></line>
+                <line x1="12" x2="12.01" y1="16" y2="16"></line>
+              </svg>
+              <span>Escribe un mensaje de al menos 10 caracteres.</span>
+            </p>
           </div>
 
-          <div class="mt-6 flex flex-wrap items-center justify-between gap-4">
-            <p id="form-status" class="text-xs text-[#475569] dark:text-[#94A3B8]" aria-live="polite"></p>
+          <div class="mt-6 flex flex-col-reverse gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div
+              id="form-status"
+              role="status"
+              aria-live="polite"
+              class="min-h-5 text-xs leading-relaxed text-ink-secondary"
+            ></div>
+
             <button
+              id="contact-submit-btn"
               type="submit"
-              class="inline-flex h-10 items-center gap-2 rounded-md bg-[#0369A1] dark:bg-[#38BDF8] px-5 text-sm font-semibold text-white dark:text-[#09090B] hover:opacity-90 transition-opacity cursor-pointer"
+              class="inline-flex w-full sm:w-auto min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-accent-contrast hover:opacity-90 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface disabled:opacity-60 disabled:cursor-not-allowed transition-all cursor-pointer"
             >
-              <span>Enviar Mensaje</span>
               <svg
+                data-submit-spinner
+                class="hidden h-4 w-4 animate-spin"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+              </svg>
+              <span data-submit-label>Enviar Mensaje</span>
+              <svg
+                data-submit-icon
                 class="h-4 w-4"
                 xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 24 24"
@@ -160,92 +437,451 @@ const contactEmail = 'yurgenmg@hotmail.com';
               </svg>
             </button>
           </div>
+
+          {
+            !isFormConfigured && (
+              <p class="mt-4 text-xs leading-relaxed text-ink-secondary">
+                Al enviar se abrirá tu cliente de correo con el mensaje pre-cargado hacia{' '}
+                <span class="font-mono text-ink-primary">{contactEmail}</span>.
+              </p>
+            )
+          }
         </form>
       </div>
     </div>
   </div>
 </section>
 
-<footer class="bg-[#FAFAFA] dark:bg-[#09090B]">
-  <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-8 text-xs text-[#475569] dark:text-[#94A3B8] sm:flex-row sm:px-6 lg:px-8">
+<footer class="bg-canvas">
+  <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-8 text-xs text-ink-secondary sm:flex-row sm:px-6 lg:px-8">
     <p>
-      © {new Date().getFullYear()} Yurgen Moreno (YurgenMg). Bucaramanga, Colombia.
+      © {new Date().getFullYear()} Yurgen Moreno · Data &amp; BI Specialist
     </p>
     <p class="font-mono">
-      Construido con Astro v5 · Tailwind CSS v4 · TypeScript
+      Bucaramanga, Colombia · Disponible 100% Remoto
     </p>
   </div>
 </footer>
 
-<!-- Toast de notificación -->
-<div
-  id="copy-toast"
-  role="status"
-  aria-live="polite"
-  class="pointer-events-none fixed bottom-6 right-6 z-50 translate-y-4 opacity-0 rounded-md border border-[#E2E8F0] dark:border-[#27272A] bg-[#0F172A] dark:bg-[#F8FAFC] px-4 py-2.5 text-xs font-medium text-[#FAFAFA] dark:text-[#09090B] shadow-lg transition-all duration-200"
->
-  Correo copiado al portapapeles
-</div>
+<div id="form-field-announcer" aria-live="polite" class="visually-hidden"></div>
+
+<style>
+  .visually-hidden:where(:not(:focus-within, :active)) {
+    position: absolute !important;
+    clip-path: inset(50%) !important;
+    overflow: hidden !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  .contact-control:is(:user-invalid, .user-invalid-fallback) {
+    border-color: var(--danger, #b91c1c);
+  }
+
+  .contact-control:is(:user-valid, .user-valid-fallback) {
+    border-color: var(--success, #15803d);
+  }
+
+  .field-error {
+    display: none;
+  }
+
+  .contact-control:is(:user-invalid, .user-invalid-fallback) ~ .field-error {
+    display: flex;
+  }
+</style>
 
 <script>
-  // Copiar correo con toast
-  const copyBtn = document.getElementById('copy-email-btn');
-  const toast = document.getElementById('copy-toast');
-  let toastTimeout: ReturnType<typeof setTimeout> | undefined;
+  function legacyCopy(text: string): boolean {
+    const previousFocus = document.activeElement as HTMLElement | null;
+    const field = document.createElement('textarea');
+    field.value = text;
+    field.setAttribute('readonly', '');
+    field.style.cssText = 'position:fixed;inset-block-start:0;opacity:0';
+    document.body.append(field);
+    field.select();
+    try {
+      const legacyExec = (document as unknown as { execCommand?: (commandId: string) => boolean }).execCommand;
+      return typeof legacyExec === 'function' ? legacyExec.call(document, 'copy') : false;
+    } finally {
+      field.remove();
+      previousFocus?.focus?.({ preventScroll: true });
+    }
+  }
+
+  async function writeClipboard(text: string): Promise<boolean> {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+      return legacyCopy(text);
+    } catch {
+      return legacyCopy(text);
+    }
+  }
+
+  // Copiado inline de correo electrónico + región aria-live externa
+  const copyBtn = document.getElementById('copy-email-btn') as HTMLButtonElement | null;
+  const copyLabel = document.getElementById('copy-email-label');
+  const copyIcon = copyBtn?.querySelector('[data-copy-icon]');
+  const checkIcon = copyBtn?.querySelector('[data-check-icon]');
+  const copyStatus = document.getElementById('copy-email-status');
+  let copyTimer: ReturnType<typeof setTimeout> | undefined;
+  let lastCopyAnnouncement = '';
 
   copyBtn?.addEventListener('click', async () => {
     const email = copyBtn.getAttribute('data-email') || 'yurgenmg@hotmail.com';
-    try {
-      await navigator.clipboard.writeText(email);
-      if (toast) {
-        toast.classList.remove('translate-y-4', 'opacity-0');
-        toast.classList.add('translate-y-0', 'opacity-100');
-        if (toastTimeout) clearTimeout(toastTimeout);
-        toastTimeout = setTimeout(() => {
-          toast.classList.remove('translate-y-0', 'opacity-100');
-          toast.classList.add('translate-y-4', 'opacity-0');
-        }, 2400);
+    const copied = await writeClipboard(email);
+
+    clearTimeout(copyTimer);
+
+    if (copied) {
+      if (copyLabel) copyLabel.textContent = '¡Copiado! ✓';
+      copyIcon?.classList.add('hidden');
+      checkIcon?.classList.remove('hidden');
+      copyBtn.classList.add('border-success', 'text-success');
+
+      if (copyStatus) {
+        let message = 'Correo copiado al portapapeles';
+        if (message === lastCopyAnnouncement) message += '\u00A0';
+        lastCopyAnnouncement = message;
+        copyStatus.textContent = '';
+        requestAnimationFrame(() => {
+          copyStatus.textContent = message;
+        });
       }
-    } catch {
+
+      copyTimer = setTimeout(() => {
+        if (copyLabel) copyLabel.textContent = 'Copiar';
+        copyIcon?.classList.remove('hidden');
+        checkIcon?.classList.add('hidden');
+        copyBtn.classList.remove('border-success', 'text-success');
+        if (copyStatus) copyStatus.textContent = '';
+      }, 2400);
+    } else {
       window.location.href = `mailto:${email}`;
     }
   });
 
-  // Envío asíncrono configurable para Web3Forms / Formspree
+  // Formulario de contacto: chips (Hick), validación accesible, antispam y envío honesto
   const form = document.getElementById('contact-form') as HTMLFormElement | null;
   const statusEl = document.getElementById('form-status');
+  const submitBtn = document.getElementById('contact-submit-btn') as HTMLButtonElement | null;
+  const submitSpinner = submitBtn?.querySelector('[data-submit-spinner]');
+  const submitIcon = submitBtn?.querySelector('[data-submit-icon]');
+  const submitLabel = submitBtn?.querySelector('[data-submit-label]');
+  const topicButtons = Array.from(
+    document.querySelectorAll<HTMLButtonElement>('[data-topic-chip]')
+  );
+  const subjectInput = document.getElementById('asunto') as HTMLInputElement | null;
+  const messageInput = document.getElementById('mensaje') as HTMLTextAreaElement | null;
+  const announcer = document.getElementById('form-field-announcer');
 
-  form?.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    const endpoint = form.getAttribute('data-endpoint') || '';
-    if (!endpoint || endpoint.includes('tu-endpoint-aqui')) {
-      if (statusEl) {
-        statusEl.textContent =
-          'Configura PUBLIC_FORM_ENDPOINT para envíos directos o escribe a yurgenmg@hotmail.com.';
-      }
-      return;
-    }
+  if (form) {
+    // Mejora progresiva: con JS activo, controlamos validación visual y foco sin tooltips superpuestos
+    form.noValidate = true;
 
-    if (statusEl) statusEl.textContent = 'Enviando mensaje...';
-    try {
-      const formData = new FormData(form);
-      const response = await fetch(endpoint, {
-        method: 'POST',
-        body: formData,
-        headers: { Accept: 'application/json' },
+    let userEditedMessage = false;
+    let announceTimer: ReturnType<typeof setTimeout> | undefined;
+    let announcedField: HTMLElement | null = null;
+    const interacted = new WeakSet<HTMLElement>();
+    const announced = new WeakSet<HTMLElement>();
+
+    const isValidatedControl = (
+      el: EventTarget | null
+    ): el is HTMLInputElement | HTMLTextAreaElement => {
+      return (
+        el instanceof HTMLElement &&
+        el.matches('input:not([name="botcheck"]), textarea')
+      );
+    };
+
+    const linkError = (el: HTMLElement, shown: boolean) => {
+      const errorId = el.dataset.error;
+      if (!errorId) return;
+      const ids = (el.getAttribute('aria-describedby') || '')
+        .split(/\s+/)
+        .filter((id) => id && id !== errorId);
+      if (shown) ids.push(errorId);
+      if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
+      else el.removeAttribute('aria-describedby');
+    };
+
+    const spokenText = (node: HTMLElement): string => {
+      const copy = node.cloneNode(true) as HTMLElement;
+      copy.querySelectorAll('[aria-hidden="true"]').forEach((n) => n.remove());
+      copy.querySelectorAll('[role="img"][aria-label]').forEach((n) => {
+        n.replaceWith(`${n.getAttribute('aria-label')}: `);
       });
-      if (response.ok) {
-        form.reset();
-        if (statusEl) statusEl.textContent = 'Mensaje enviado con éxito. ¡Gracias por escribir!';
+      return (copy.textContent || '').replace(/\s+/g, ' ').trim();
+    };
+
+    const announceFieldError = (el: HTMLInputElement | HTMLTextAreaElement) => {
+      if (!announcer || !el.dataset.error) return;
+      const errorNode = document.getElementById(el.dataset.error);
+      if (!errorNode) return;
+      const labelNode = el.labels?.[0];
+      const label = labelNode ? `${spokenText(labelNode)}: ` : '';
+      clearTimeout(announceTimer);
+      announcer.textContent = '';
+      announcedField = el;
+      announceTimer = setTimeout(() => {
+        announcer.textContent = label + spokenText(errorNode);
+      }, 500);
+    };
+
+    const syncControlState = (
+      el: HTMLInputElement | HTMLTextAreaElement,
+      options: { forceShowInvalid?: boolean; announce?: boolean } = {}
+    ) => {
+      const { forceShowInvalid = false, announce = false } = options;
+      const isValid = el.validity.valid;
+      const nativeUserInvalid = el.matches(':user-invalid');
+      const shouldShowInvalid =
+        !isValid && (forceShowInvalid || nativeUserInvalid || interacted.has(el));
+
+      if (shouldShowInvalid) {
+        el.classList.add('user-invalid-fallback');
+        el.classList.remove('user-valid-fallback');
+        el.setAttribute('aria-invalid', 'true');
+        linkError(el, true);
+        if (announce && !announced.has(el)) {
+          announceFieldError(el);
+          announced.add(el);
+        }
       } else {
-        if (statusEl) {
-          statusEl.textContent = 'No se pudo enviar. Intenta de nuevo o escribe a yurgenmg@hotmail.com.';
+        el.classList.remove('user-invalid-fallback');
+        if (isValid && (interacted.has(el) || el.matches(':user-valid'))) {
+          el.classList.add('user-valid-fallback');
+        } else {
+          el.classList.remove('user-valid-fallback');
+        }
+        el.setAttribute('aria-invalid', 'false');
+        linkError(el, false);
+        announced.delete(el);
+        if (announcedField === el && announcer) {
+          clearTimeout(announceTimer);
+          announcer.textContent = '';
         }
       }
-    } catch {
-      if (statusEl) {
-        statusEl.textContent = 'Error de red. Puedes escribir directamente a yurgenmg@hotmail.com.';
+    };
+
+    const controls = Array.from(
+      form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(
+        'input:not([name="botcheck"]), textarea'
+      )
+    );
+
+    controls.forEach((el) => syncControlState(el));
+
+    form.addEventListener(
+      'blur',
+      (event) => {
+        if (!isValidatedControl(event.target)) return;
+        if (interacted.has(event.target) || event.target.value.trim().length > 0) {
+          interacted.add(event.target);
+          syncControlState(event.target, { announce: true });
+        }
+      },
+      true
+    );
+
+    form.addEventListener('input', (event) => {
+      if (!isValidatedControl(event.target)) return;
+      interacted.add(event.target);
+
+      if (event.target === messageInput && event.isTrusted) {
+        userEditedMessage = messageInput.value.trim().length > 0;
       }
-    }
-  });
+
+      if (event.target.validity.valid) {
+        syncControlState(event.target);
+      } else if (event.target.getAttribute('aria-invalid') === 'true') {
+        syncControlState(event.target);
+      }
+    });
+
+    form.addEventListener(
+      'invalid',
+      (event) => {
+        if (!isValidatedControl(event.target)) return;
+        interacted.add(event.target);
+        announced.add(event.target);
+        syncControlState(event.target, { forceShowInvalid: true });
+      },
+      true
+    );
+
+    form.addEventListener('reset', () => {
+      userEditedMessage = false;
+      topicButtons.forEach((btn) => btn.setAttribute('aria-pressed', 'false'));
+      setTimeout(() => {
+        controls.forEach((el) => {
+          interacted.delete(el);
+          announced.delete(el);
+          syncControlState(el);
+        });
+      });
+    });
+
+    // Chips de Ley de Hick
+    topicButtons.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        topicButtons.forEach((btn) => {
+          btn.setAttribute('aria-pressed', btn === chip ? 'true' : 'false');
+        });
+
+        const nextSubject = chip.getAttribute('data-subject') || '';
+        const nextTemplate = chip.getAttribute('data-template') || '';
+
+        if (subjectInput && nextSubject) {
+          subjectInput.value = nextSubject;
+          interacted.add(subjectInput);
+          syncControlState(subjectInput);
+        }
+
+        if (messageInput && nextTemplate && !userEditedMessage) {
+          messageInput.value = nextTemplate;
+          interacted.add(messageInput);
+          syncControlState(messageInput);
+        }
+      });
+    });
+
+    const setSubmitting = (isSubmitting: boolean) => {
+      if (!submitBtn) return;
+      submitBtn.disabled = isSubmitting;
+      submitBtn.setAttribute('aria-busy', isSubmitting ? 'true' : 'false');
+      submitSpinner?.classList.toggle('hidden', !isSubmitting);
+      submitIcon?.classList.toggle('hidden', isSubmitting);
+      if (submitLabel) {
+        submitLabel.textContent = isSubmitting ? 'Enviando...' : 'Enviar Mensaje';
+      }
+    };
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      // Antispam honeypot: abortar silenciosamente sin peticiones ni simulación
+      const botcheck = form.elements.namedItem('botcheck') as HTMLInputElement | null;
+      if (botcheck && botcheck.value.trim() !== '') {
+        return;
+      }
+
+      if (!form.checkValidity()) {
+        const firstInvalid = controls.find((el) => !el.validity.valid);
+        firstInvalid?.focus();
+        if (statusEl) {
+          statusEl.className = 'min-h-5 text-xs leading-relaxed text-danger';
+          statusEl.textContent = 'Revisa los campos marcados antes de enviar.';
+        }
+        return;
+      }
+
+      const endpoint = form.getAttribute('data-endpoint') || '';
+      const contactEmail = form.getAttribute('data-contact-email') || 'yurgenmg@hotmail.com';
+      const formData = new FormData(form);
+
+      setSubmitting(true);
+
+      if (endpoint && endpoint.startsWith('https://')) {
+        if (statusEl) {
+          statusEl.className = 'min-h-5 text-xs leading-relaxed text-ink-secondary';
+          statusEl.textContent = 'Enviando mensaje...';
+        }
+
+        try {
+          const response = await fetch(endpoint, {
+            method: 'POST',
+            body: formData,
+            headers: { Accept: 'application/json' },
+          });
+
+          if (response.ok) {
+            form.reset();
+            if (statusEl) {
+              statusEl.className = 'min-h-5 text-xs leading-relaxed text-success font-medium';
+              statusEl.textContent = 'Mensaje enviado con éxito. ¡Gracias por escribir!';
+            }
+          } else if (statusEl) {
+            statusEl.className = 'min-h-5 text-xs leading-relaxed text-danger';
+            statusEl.textContent = `No se pudo enviar automáticamente. Escribe directamente a ${contactEmail}.`;
+          }
+        } catch {
+          if (statusEl) {
+            statusEl.className = 'min-h-5 text-xs leading-relaxed text-danger';
+            statusEl.textContent = `Error de red al enviar. Puedes escribir directamente a ${contactEmail}.`;
+          }
+        } finally {
+          setSubmitting(false);
+        }
+        return;
+      }
+
+      // Ruta honesta mailto: cuando no hay endpoint HTTPS configurado
+      try {
+        const senderName = String(formData.get('name') || '').trim();
+        const senderEmail = String(formData.get('email') || '').trim();
+        const subject = String(formData.get('subject') || '').trim();
+        const message = String(formData.get('message') || '').trim();
+
+        const formattedBody = [
+          `Nombre: ${senderName}`,
+          `Correo: ${senderEmail}`,
+          '',
+          message,
+        ].join('\n');
+
+        const mailtoUrl = `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(formattedBody)}`;
+
+        window.location.href = mailtoUrl;
+
+        if (statusEl) {
+          statusEl.replaceChildren();
+          statusEl.className = 'min-h-5 text-xs leading-relaxed text-ink-secondary';
+
+          const infoText = document.createElement('span');
+          infoText.textContent = `Se abrió tu cliente de correo hacia ${contactEmail}. Si no se inició, `;
+
+          const directLink = document.createElement('a');
+          directLink.href = mailtoUrl;
+          directLink.className =
+            'font-semibold text-accent-text underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring rounded-sm';
+          directLink.textContent = 'abre el enlace directo';
+
+          const separator = document.createElement('span');
+          separator.textContent = ' o ';
+
+          const copyMsgBtn = document.createElement('button');
+          copyMsgBtn.type = 'button';
+          copyMsgBtn.className =
+            'font-semibold text-accent-text underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring rounded-sm cursor-pointer';
+          copyMsgBtn.textContent = 'copia el mensaje';
+
+          copyMsgBtn.addEventListener('click', async () => {
+            const fullText = `Para: ${contactEmail}\nAsunto: ${subject}\n\n${formattedBody}`;
+            const ok = await writeClipboard(fullText);
+            if (ok) {
+              copyMsgBtn.textContent = '¡Copiado! ✓';
+              setTimeout(() => {
+                copyMsgBtn.textContent = 'copia el mensaje';
+              }, 2400);
+            }
+          });
+
+          const endDot = document.createElement('span');
+          endDot.textContent = '.';
+
+          statusEl.append(infoText, directLink, separator, copyMsgBtn, endDot);
+        }
+      } finally {
+        setSubmitting(false);
+      }
+    });
+  }
 </script>
