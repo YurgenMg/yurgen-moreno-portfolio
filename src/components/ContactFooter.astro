@@ -1,0 +1,251 @@
+---
+const formEndpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || 'https://formspree.io/f/tu-endpoint-aqui';
+const contactEmail = 'yurgenmg@hotmail.com';
+---
+
+<section id="contacto" class="border-b border-[#E2E8F0] dark:border-[#27272A]">
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+    <div class="grid grid-cols-1 gap-12 lg:grid-cols-12">
+      <!-- Información de contacto directa -->
+      <div class="lg:col-span-5">
+        <p class="font-mono text-xs uppercase tracking-widest text-[#0284C7] dark:text-[#38BDF8]">
+          04 / Contacto Directo
+        </p>
+        <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-[#0F172A] dark:text-[#F8FAFC] sm:text-4xl">
+          Conversemos sobre tu próximo proyecto de datos.
+        </h2>
+        <p class="mt-4 text-sm leading-relaxed text-[#475569] dark:text-[#94A3B8] sm:text-base">
+          Disponible para posiciones remotas en LATAM como Data Analyst, BI Specialist o Data Engineer Junior. Respondo en menos de 24 horas hábiles.
+        </p>
+
+        <!-- Copiado rápido de correo -->
+        <div class="mt-8 rounded-lg border border-[#E2E8F0] dark:border-[#27272A] bg-[#FFFFFF] dark:bg-[#121215] p-5">
+          <span class="font-mono text-[11px] uppercase tracking-wider text-[#475569] dark:text-[#94A3B8]">
+            Correo Electrónico
+          </span>
+          <div class="mt-2 flex flex-wrap items-center justify-between gap-3">
+            <a
+              href={`mailto:${contactEmail}`}
+              class="font-mono text-sm font-medium text-[#0F172A] dark:text-[#F8FAFC] hover:text-[#0284C7] dark:hover:text-[#38BDF8]"
+            >
+              {contactEmail}
+            </a>
+            <button
+              id="copy-email-btn"
+              type="button"
+              data-email={contactEmail}
+              class="inline-flex h-8 items-center gap-1.5 rounded border border-[#E2E8F0] dark:border-[#27272A] bg-[#FAFAFA] dark:bg-[#09090B] px-3 font-mono text-xs font-medium text-[#0F172A] dark:text-[#F8FAFC] hover:border-[#0284C7] dark:hover:border-[#38BDF8] transition-colors cursor-pointer"
+            >
+              <svg
+                class="h-3.5 w-3.5"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+              </svg>
+              <span>Copiar</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-6 flex items-center gap-5 text-sm font-medium">
+          <a
+            href="https://www.linkedin.com/in/yurgenmg/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-[#475569] hover:text-[#0284C7] dark:text-[#94A3B8] dark:hover:text-[#38BDF8] transition-colors"
+          >
+            LinkedIn ↗
+          </a>
+          <a
+            href="https://github.com/YurgenMg"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-[#475569] hover:text-[#0284C7] dark:text-[#94A3B8] dark:hover:text-[#38BDF8] transition-colors"
+          >
+            GitHub ↗
+          </a>
+        </div>
+      </div>
+
+      <!-- Formulario configurable (Web3Forms / Formspree) -->
+      <div class="lg:col-span-7">
+        <form
+          id="contact-form"
+          action={formEndpoint}
+          method="POST"
+          data-endpoint={formEndpoint}
+          class="rounded-lg border border-[#E2E8F0] dark:border-[#27272A] bg-[#FFFFFF] dark:bg-[#121215] p-6 sm:p-8"
+        >
+          <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <div>
+              <label
+                for="nombre"
+                class="block text-xs font-semibold uppercase tracking-wider text-[#475569] dark:text-[#94A3B8]"
+              >
+                Nombre completo
+              </label>
+              <input
+                id="nombre"
+                name="name"
+                type="text"
+                required
+                placeholder="Ej. Carolina Méndez"
+                class="mt-2 w-full rounded-md border border-[#E2E8F0] dark:border-[#27272A] bg-[#FAFAFA] dark:bg-[#09090B] px-3.5 py-2.5 text-sm text-[#0F172A] dark:text-[#F8FAFC] placeholder:text-[#475569]/60 dark:placeholder:text-[#94A3B8]/50 focus:border-[#0284C7] dark:focus:border-[#38BDF8] focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label
+                for="correo"
+                class="block text-xs font-semibold uppercase tracking-wider text-[#475569] dark:text-[#94A3B8]"
+              >
+                Correo corporativo
+              </label>
+              <input
+                id="correo"
+                name="email"
+                type="email"
+                required
+                placeholder="carolina@empresa.com"
+                class="mt-2 w-full rounded-md border border-[#E2E8F0] dark:border-[#27272A] bg-[#FAFAFA] dark:bg-[#09090B] px-3.5 py-2.5 text-sm text-[#0F172A] dark:text-[#F8FAFC] placeholder:text-[#475569]/60 dark:placeholder:text-[#94A3B8]/50 focus:border-[#0284C7] dark:focus:border-[#38BDF8] focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div class="mt-5">
+            <label
+              for="mensaje"
+              class="block text-xs font-semibold uppercase tracking-wider text-[#475569] dark:text-[#94A3B8]"
+            >
+              Mensaje o detalle de la vacante
+            </label>
+            <textarea
+              id="mensaje"
+              name="message"
+              rows="4"
+              required
+              placeholder="Cuéntame sobre el equipo, los retos de datos o el proceso de selección..."
+              class="mt-2 w-full rounded-md border border-[#E2E8F0] dark:border-[#27272A] bg-[#FAFAFA] dark:bg-[#09090B] px-3.5 py-2.5 text-sm text-[#0F172A] dark:text-[#F8FAFC] placeholder:text-[#475569]/60 dark:placeholder:text-[#94A3B8]/50 focus:border-[#0284C7] dark:focus:border-[#38BDF8] focus:outline-none"
+            ></textarea>
+          </div>
+
+          <div class="mt-6 flex flex-wrap items-center justify-between gap-4">
+            <p id="form-status" class="text-xs text-[#475569] dark:text-[#94A3B8]" aria-live="polite"></p>
+            <button
+              type="submit"
+              class="inline-flex h-10 items-center gap-2 rounded-md bg-[#0284C7] dark:bg-[#38BDF8] px-5 text-sm font-semibold text-white dark:text-[#09090B] hover:opacity-90 transition-opacity cursor-pointer"
+            >
+              <span>Enviar Mensaje</span>
+              <svg
+                class="h-4 w-4"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m22 2-7 20-4-9-9-4Z"></path>
+                <path d="M22 2 11 13"></path>
+              </svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="bg-[#FAFAFA] dark:bg-[#09090B]">
+  <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-8 text-xs text-[#475569] dark:text-[#94A3B8] sm:flex-row sm:px-6 lg:px-8">
+    <p>
+      © {new Date().getFullYear()} Yurgen Moreno (YurgenMg). Bucaramanga, Colombia.
+    </p>
+    <p class="font-mono">
+      Construido con Astro v5 · Tailwind CSS v4 · TypeScript
+    </p>
+  </div>
+</footer>
+
+<!-- Toast de notificación -->
+<div
+  id="copy-toast"
+  role="status"
+  aria-live="polite"
+  class="pointer-events-none fixed bottom-6 right-6 z-50 translate-y-4 opacity-0 rounded-md border border-[#E2E8F0] dark:border-[#27272A] bg-[#0F172A] dark:bg-[#F8FAFC] px-4 py-2.5 text-xs font-medium text-[#FAFAFA] dark:text-[#09090B] shadow-lg transition-all duration-200"
+>
+  Correo copiado al portapapeles
+</div>
+
+<script>
+  // Copiar correo con toast
+  const copyBtn = document.getElementById('copy-email-btn');
+  const toast = document.getElementById('copy-toast');
+  let toastTimeout: ReturnType<typeof setTimeout> | undefined;
+
+  copyBtn?.addEventListener('click', async () => {
+    const email = copyBtn.getAttribute('data-email') || 'yurgenmg@hotmail.com';
+    try {
+      await navigator.clipboard.writeText(email);
+      if (toast) {
+        toast.classList.remove('translate-y-4', 'opacity-0');
+        toast.classList.add('translate-y-0', 'opacity-100');
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toast.classList.remove('translate-y-0', 'opacity-100');
+          toast.classList.add('translate-y-4', 'opacity-0');
+        }, 2400);
+      }
+    } catch {
+      window.location.href = `mailto:${email}`;
+    }
+  });
+
+  // Envío asíncrono configurable para Web3Forms / Formspree
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const statusEl = document.getElementById('form-status');
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const endpoint = form.getAttribute('data-endpoint') || '';
+    if (!endpoint || endpoint.includes('tu-endpoint-aqui')) {
+      if (statusEl) {
+        statusEl.textContent =
+          'Configura PUBLIC_FORM_ENDPOINT para envíos directos o escribe a yurgenmg@hotmail.com.';
+      }
+      return;
+    }
+
+    if (statusEl) statusEl.textContent = 'Enviando mensaje...';
+    try {
+      const formData = new FormData(form);
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        body: formData,
+        headers: { Accept: 'application/json' },
+      });
+      if (response.ok) {
+        form.reset();
+        if (statusEl) statusEl.textContent = 'Mensaje enviado con éxito. ¡Gracias por escribir!';
+      } else {
+        if (statusEl) {
+          statusEl.textContent = 'No se pudo enviar. Intenta de nuevo o escribe a yurgenmg@hotmail.com.';
+        }
+      }
+    } catch {
+      if (statusEl) {
+        statusEl.textContent = 'Error de red. Puedes escribir directamente a yurgenmg@hotmail.com.';
+      }
+    }
+  });
+</script>

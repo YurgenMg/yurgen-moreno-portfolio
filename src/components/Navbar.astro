@@ -1,0 +1,133 @@
+---
+const navLinks = [
+  { label: 'Proyectos', href: '#proyectos' },
+  { label: 'Stack', href: '#stack' },
+  { label: 'Certificaciones', href: '#certificaciones' },
+  { label: 'Contacto', href: '#contacto' },
+];
+---
+
+<header
+  class="sticky top-0 z-40 w-full border-b border-[#E2E8F0]/80 dark:border-[#27272A]/80 bg-[#FAFAFA]/85 dark:bg-[#09090B]/85 backdrop-blur-md"
+>
+  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+    <!-- Monograma Ejecutivo -->
+    <a
+      href="#inicio"
+      class="group inline-flex items-center gap-2.5 focus:outline-none"
+      aria-label="Ir al inicio — Yurgen Moreno"
+    >
+      <span
+        class="flex h-9 w-9 items-center justify-center rounded-md border border-[#E2E8F0] dark:border-[#27272A] bg-[#FFFFFF] dark:bg-[#121215] font-mono text-xs font-semibold tracking-tight text-[#0F172A] dark:text-[#F8FAFC] group-hover:border-[#0284C7] dark:group-hover:border-[#38BDF8] transition-colors"
+      >
+        YM
+      </span>
+      <div class="hidden sm:flex flex-col leading-none">
+        <span class="font-display text-sm font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+          Yurgen Moreno
+        </span>
+        <span class="font-mono text-[11px] text-[#475569] dark:text-[#94A3B8]">
+          Data &amp; BI Specialist
+        </span>
+      </div>
+    </a>
+
+    <!-- Navegación Desktop -->
+    <nav class="hidden md:flex items-center gap-7" aria-label="Navegación principal">
+      {
+        navLinks.map((item) => (
+          <a
+            href={item.href}
+            class="text-sm font-medium text-[#475569] hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:text-[#F8FAFC] transition-colors"
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <!-- Acciones: Toggle Tema + Descargar CV -->
+    <div class="flex items-center gap-2.5">
+      <button
+        id="theme-toggle"
+        type="button"
+        class="inline-flex h-9 w-9 items-center justify-center rounded-md border border-[#E2E8F0] dark:border-[#27272A] bg-[#FFFFFF] dark:bg-[#121215] text-[#475569] hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:text-[#F8FAFC] hover:border-[#0284C7] dark:hover:border-[#38BDF8] transition-colors cursor-pointer"
+        aria-label="Cambiar tema claro u oscuro"
+        title="Cambiar tema"
+      >
+        <!-- Sol (visible en dark mode) -->
+        <svg
+          class="hidden h-4 w-4 dark:block"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2"></path>
+          <path d="M12 20v2"></path>
+          <path d="m4.93 4.93 1.41 1.41"></path>
+          <path d="m17.66 17.66 1.41 1.41"></path>
+          <path d="M2 12h2"></path>
+          <path d="M20 12h2"></path>
+          <path d="m6.34 17.66-1.41 1.41"></path>
+          <path d="m19.07 4.93-1.41 1.41"></path>
+        </svg>
+        <!-- Luna (visible en light mode) -->
+        <svg
+          class="block h-4 w-4 dark:hidden"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+        </svg>
+      </button>
+
+      <a
+        href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/cv-placeholder.pdf`}
+        download="CV_Yurgen_Moreno.pdf"
+        class="inline-flex h-9 items-center gap-2 rounded-md bg-[#0F172A] dark:bg-[#F8FAFC] px-3.5 text-xs sm:text-sm font-medium text-[#FAFAFA] dark:text-[#09090B] hover:bg-[#0284C7] dark:hover:bg-[#38BDF8] dark:hover:text-[#09090B] transition-colors"
+      >
+        <svg
+          class="h-3.5 w-3.5"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" x2="12" y1="15" y2="3"></line>
+        </svg>
+        <span>Descargar CV</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const toggleBtn = document.getElementById('theme-toggle');
+  toggleBtn?.addEventListener('click', () => {
+    const html = document.documentElement;
+    const isDark = html.classList.toggle('dark');
+    try {
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    } catch {
+      // Ignorar si localStorage está restringido
+    }
+  });
+</script>

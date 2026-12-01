@@ -1,0 +1,103 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalURL?: string;
+}
+
+const {
+  title = 'Yurgen Moreno | Data Analyst & BI Specialist — Portafolio Ejecutivo',
+  description = 'Especialista en Análisis de Datos, Business Intelligence y Automatización ETL. Diseño soluciones data-driven orientadas a ROI, Power BI, SQL y Python. Disponible 100% remoto en LATAM.',
+  canonicalURL = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : 'https://yurgenmg.vercel.app/',
+} = Astro.props;
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Yurgen Moreno',
+  alternateName: 'YurgenMg',
+  jobTitle: 'Data Analyst & BI Specialist',
+  description:
+    'Especialista en Análisis de Datos, Business Intelligence, Power BI, SQL y Python con enfoque en ROI, automatización de reportería y gobernanza del dato.',
+  url: canonicalURL,
+  email: 'mailto:yurgenmg@hotmail.com',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Bucaramanga',
+    addressRegion: 'Santander',
+    addressCountry: 'CO',
+  },
+  sameAs: [
+    'https://github.com/YurgenMg',
+    'https://www.linkedin.com/in/yurgenmg/',
+  ],
+  knowsAbout: [
+    'Business Intelligence',
+    'Power BI',
+    'DAX',
+    'SQL',
+    'Python',
+    'ETL Pipelines',
+    'Supply Chain Analytics',
+    'Databricks Lakehouse',
+  ],
+};
+---
+
+<!doctype html>
+<html lang="es" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Yurgen Moreno (YurgenMg)" />
+    <link rel="canonical" href={canonicalURL} />
+    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/favicon.svg`} />
+
+    <!-- Anti-FOUC: lee localStorage o preferencia del sistema antes de pintar -->
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Tipografía Editorial: Plus Jakarta Sans, Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- OpenGraph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content="Yurgen Moreno — Data & BI" />
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <!-- JSON-LD Person Schema -->
+    <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+  </head>
+  <body class="min-h-screen bg-[#FAFAFA] text-[#0F172A] dark:bg-[#09090B] dark:text-[#F8FAFC] transition-colors duration-200 selection:bg-[#0284C7]/15 selection:text-[#0284C7] dark:selection:bg-[#38BDF8]/20 dark:selection:text-[#38BDF8]">
+    <slot />
+  </body>
+</html>
